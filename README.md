@@ -1,6 +1,16 @@
 # LangSmith Masterclass
 
-Welcome to the LangSmith Masterclass repository! This project demonstrates advanced usage of LangChain, LangSmith, and related libraries for building LLM-powered applications, agents, RAG pipelines, and graph-based workflows. The codebase is organized for hands-on learning and experimentation.
+
+LangSmith Masterclass is a comprehensive, hands-on repository designed to teach and demonstrate advanced concepts in building LLM-powered applications using LangChain, LangSmith, and LangGraph. The project covers:
+- Simple LLM prompt chaining
+- Sequential multi-step chains
+- Retrieval-Augmented Generation (RAG) pipelines with PDF data
+- Custom agents with web search and API tools
+- Graph-based workflows for structured evaluation
+
+Each script is crafted for clarity and experimentation, making this repo ideal for learners, researchers, and developers who want to master modern AI application development.
+
+---
 
 ## Table of Contents
 - [Project Structure](#project-structure)
