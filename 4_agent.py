@@ -18,7 +18,7 @@ def duckduckgo_search(query: str) -> str:
   Search DuckDuckGo for the given query and return the top result snippet.
   """
   with DDGS() as ddgs:
-    results = list(ddgs.text(query, max_results=1))
+    results = list(ddgs.text(query, max_results=10))
     if results:
       return results[0].get('body', 'No result found.')
     return 'No result found.'
@@ -26,13 +26,21 @@ def duckduckgo_search(query: str) -> str:
 @tool
 def get_weather_data(city: str) -> str:
   """
-  This function fetches the current weather data for a given city
+  Fetches the current weather data for a given city using OpenWeatherMap API and always returns Celsius.
   """
-  url = f'https://api.weatherstack.com/current?access_key=f07d9636974c4120025fadf60678771b&query={city}'
-
+  import os
+  api_key = os.getenv("OPENWEATHERMAP_API_KEY")
+  if not api_key:
+    return "OpenWeatherMap API key not found. Please set OPENWEATHERMAP_API_KEY in your .env file."
+  url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
   response = requests.get(url)
-
-  return response.json()
+  if response.status_code == 200:
+    data = response.json()
+    temp = data['main']['temp']
+    desc = data['weather'][0]['description']
+    return f"The current temperature in {city} is {temp}°C with {desc}."
+  else:
+    return f"Weather data for {city} is unavailable."
 
 llm = ChatOpenAI()
 
@@ -59,7 +67,7 @@ agent_executor = AgentExecutor(
 # Identify the birthplace city of Kalpana Chawla (search) and give its current temperature.
 
 # Step 5: Invoke
-response = agent_executor.invoke({"input": "What is the release date of Dhadak 2?"})
+response = agent_executor.invoke({"input": "Identify the birthplace city of Kalpana Chawla (search) and give its current temperature."})
 print(response)
 
 print(response['output'])
